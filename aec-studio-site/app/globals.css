@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background: #F8FAFC; color: #334155; font-family: var(--font-sans), system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+.grid-bg {
+  background-image: linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+:focus-visible { outline: 2px solid #EA580C; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { background: #FAF8F4; }
+h1, h2, h3, blockquote { font-family: var(--font-serif), Georgia, serif; letter-spacing: -0.005em; }
+::selection { background: #D4AF6A; color: #14110F; }
+.marble {
+  background-color: #14110F;
+  background-image: radial-gradient(ellipse at 80% 10%, rgba(212,175,106,.22), transparent 50%), linear-gradient(115deg, transparent 38%, rgba(255,255,255,.07) 39%, transparent 41%), linear-gradient(64deg, transparent 57%, rgba(212,175,106,.12) 57.4%, transparent 58.5%), linear-gradient(160deg, transparent 68%, rgba(255,255,255,.05) 69%, transparent 72%);
+}
+.gold-frame { position: relative; border: 1px solid rgba(212,175,106,.45); background: rgba(255,255,255,.04); backdrop-filter: blur(14px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.gold-frame::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(212,175,106,.18); pointer-events: none; }
+.btn { position: relative; overflow: hidden; display: inline-flex; min-height: 52px; align-items: center; padding: 0 2rem; font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; transition: color .3s, border-color .3s; }
+.btn-gold { background: linear-gradient(110deg, #B48A47, #EBD29C 50%, #B48A47); background-size: 200% 100%; color: #14110F; transition: background-position .6s; }
+.btn-gold:hover { background-position: 100% 0; }
+.btn-line { border: 1px solid currentColor; z-index: 0; }
+.btn-line::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #D4AF6A; transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+.btn-line:hover { color: #14110F; border-color: #D4AF6A; }
+.btn-line:hover::before { transform: scaleX(1); }
+.lux { transition: transform .5s, box-shadow .5s, border-color .5s; }
+.lux:hover { transform: translateY(-8px); border-color: #B48A47; box-shadow: 0 30px 50px -28px rgba(68,50,20,.45); }
+.text-gold { background: linear-gradient(90deg, #B48A47, #F1DDB0, #B48A47); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .lux, .btn, .btn::before { transition: none; } }
